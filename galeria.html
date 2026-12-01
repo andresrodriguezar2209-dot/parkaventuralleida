@@ -27,7 +27,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
 let db=null;
 const root = document.getElementById('gallery');
 let photos = [];
-let current = 'all';
+let current = new URLSearchParams(location.search).get('category') || 'all';
 let visiblePhotos = [];
 let activePhotoIndex = -1;
 let lastPhotoTrigger=null;
@@ -113,6 +113,7 @@ const repositoryPhotos = [
 ];
 repositoryPhotos.push(...[{"category":"humor-amarillo","title":"Park Aventura Lleida","url":"/749d5aa7-18f2-4450-84cb-7643fed061e3.jpeg"},{"category":"humor-amarillo","title":"Park Aventura Lleida","url":"/1aeb6394-78a9-4b55-a07e-d8a2f87d701b.jpeg"},{"category":"humor-amarillo","title":"Park Aventura Lleida","url":"/3c648e26-2c60-4840-9b94-150873461010.jpeg"},{"category":"humor-amarillo","title":"Park Aventura Lleida","url":"/68a72b4f-8c0d-4ac8-a0e1-678f77be4cb8.jpeg"},{"category":"cumpleanos","title":"Park Aventura Lleida","url":"/IMG_0819.jpeg"},{"category":"cumpleanos","title":"Park Aventura Lleida","url":"/IMG_0818.jpeg"},{"category":"laser-tag","title":"Park Aventura Lleida","url":"/IMG_0814.jpeg"},{"category":"laser-tag","title":"Park Aventura Lleida","url":"/IMG_0815.jpeg"},{"category":"laser-tag","title":"Park Aventura Lleida","url":"/IMG_0821.jpeg"},{"category":"laser-tag","title":"Park Aventura Lleida","url":"/072ec2dc-9763-4b7e-9aea-b168d10f4f78.jpeg"},{"category":"laser-tag","title":"Park Aventura Lleida","url":"/88294b29-c84e-4bc1-89a6-44d34b4267b3.jpeg"},{"category":"laser-tag","title":"Park Aventura Lleida","url":"/a967a5dd-d389-4c24-a9ea-b8a86567500a.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/cd8ccc10-0bc7-44dd-b1d4-3a16ae4a6f1f.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/IMG_0820.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/fedf0f49-728c-49b8-b7b5-528af05da021.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/c99522ae-6d39-40bc-af77-cc2eb0cf23a7.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/1ea4c4dc-7469-4967-848c-7019c67faacb.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/b51a6141-d491-459f-aab6-6630062a775e.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/741f6de0-af71-4b63-9097-628e6ecfe2f9.jpeg"},{"category":"realidad-virtual","title":"Park Aventura Lleida","url":"/93eb4844-9c42-49b6-b8b3-8693af82d645.jpeg"},{"category":"paintball","title":"Park Aventura Lleida","url":"/5532109b-d071-4f03-8eab-8b6dad6b71b5.jpeg"}]);
 photos=repositoryPhotos;
+document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===current));
 render();
 document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
 document.addEventListener('keydown',e=>{
